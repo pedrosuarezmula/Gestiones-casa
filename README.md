@@ -1,12 +1,12 @@
 # App de gestión de casa
 
-[![Tests](https://github.com/pedrosuarezmula/app-gestion-casa/actions/workflows/tests.yml/badge.svg)](https://github.com/pedrosuarezmula/app-gestion-casa/actions/workflows/tests.yml)
-[![Demo](https://github.com/pedrosuarezmula/app-gestion-casa/actions/workflows/pages.yml/badge.svg)](https://pedrosuarezmula.github.io/app-gestion-casa/)
+[![Tests](https://github.com/pedrosuarezmula/Gestiones-casa/actions/workflows/tests.yml/badge.svg)](https://github.com/pedrosuarezmula/Gestiones-casa/actions/workflows/tests.yml)
+[![Demo](https://github.com/pedrosuarezmula/Gestiones-casa/actions/workflows/pages.yml/badge.svg)](https://pedrosuarezmula.github.io/Gestiones-casa/)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE)
 
 Aplicación web para organizar una casa entre varias personas: **lista de la compra compartida**, **despensa**, **tareas de mantenimiento**, **inventario de aparatos con sus garantías**, **recetario** y **control de gastos con lector de tickets**. Funciona en el móvil como una app, se sincroniza en tiempo real entre los miembros del hogar y sigue funcionando sin cobertura en el supermercado.
 
-**[▶ Probar la demo](https://pedrosuarezmula.github.io/app-gestion-casa/)**: sin registrarse. Los datos de ejemplo se guardan solo en tu navegador.
+**[▶ Probar la demo](https://pedrosuarezmula.github.io/Gestiones-casa/)**: sin registrarse. Los datos de ejemplo se guardan solo en tu navegador.
 
 ![Capturas de la app: compra, tareas, receta con análisis de ingredientes y gastos del mes](docs/capturas/portada.png)
 
@@ -138,8 +138,8 @@ docs/                   ← instalación y capturas
 Hace falta [Node.js](https://nodejs.org) 20 o superior.
 
 ```bash
-git clone https://github.com/pedrosuarezmula/app-gestion-casa.git
-cd app-gestion-casa
+git clone https://github.com/pedrosuarezmula/Gestiones-casa.git
+cd Gestiones-casa
 npm start          # abre la demo en http://localhost:8080
 npm test           # 18 tests: intérpretes de tickets y recetas, cantidades, importaciones
 ```

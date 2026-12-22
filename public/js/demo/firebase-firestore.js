@@ -2,7 +2,7 @@
 // guardada en localStorage. Permite publicar la app en GitHub Pages sin backend.
 import {seed} from './seed.js';
 
-const KEY = 'app-gestion-casa:demo:v1';
+const KEY = 'gestiones-casa:demo:v1';
 const BIG = /(_fotos|_archivos)$/; // fotos y PDF: si no caben en localStorage, solo en memoria
 let S = load();
 const listeners = new Map(); // ruta de colección -> Set(fn)

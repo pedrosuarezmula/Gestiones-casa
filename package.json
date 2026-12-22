@@ -1,5 +1,5 @@
 {
-  "name": "app-gestion-casa",
+  "name": "gestiones-casa",
   "version": "1.0.0",
   "description": "Aplicación web para gestionar la casa: lista de la compra, despensa, tareas, recetas y gastos con lector de tickets.",
   "private": true,
