@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signed() { return request.auth != null && request.auth.token.email_verified == true; }
+    function email() { return request.auth.token.email.lower(); }
+
+    // ===== 1) QUIÉN PUEDE CREAR HOGARES =====
+    // Pon aquí tu correo (y el de quien quieras que pueda crear hogares nuevos).
+    // Para USAR un hogar no hace falta estar aquí: basta con ser miembro de ese hogar.
+    function creador() {
+      return signed() && email() in [
+        'tu_correo@gmail.com'
+      ];
+    }
+
+    // ===== 2) MODO PRUEBAS (desactivado) =====
+    // Mientras la fecha no haya pasado, cualquiera con el enlace puede leer y escribir TODO,
+    // sin separar hogares. Solo para configurar: pon una fecha cercana (por ejemplo, dentro
+    // de una semana) y vuelve a dejar una pasada al terminar.
+    function modoPruebas() {
+      return request.time < timestamp.date(2020, 1, 1);
+    }
+
+    function miembro(hid) {
+      return signed() && email() in get(/databases/$(database)/documents/hogares/$(hid)).data.members;
+    }
+
+    // ===== HOGARES =====
+    // hogares/{id}: {name, owner, ownerEmail, members: [correos], created}
+    match /hogares/{hid} {
+      // Solo los miembros ven el hogar.
+      allow read: if modoPruebas() || (signed() && email() in resource.data.members);
+      // Crear: solo los "creadores", y deben incluirse como miembros.
+      allow create: if modoPruebas() || (creador()
+        && request.resource.data.owner == request.auth.uid
+        && email() in request.resource.data.members
+        && request.resource.data.members.size() <= 20);
+      // Cambiar nombre o miembros: cualquier miembro, sin poder cambiar el creador ni echarle.
+      allow update: if modoPruebas() || (signed() && email() in resource.data.members
+        && request.resource.data.owner == resource.data.owner
+        && request.resource.data.ownerEmail == resource.data.ownerEmail
+        && (resource.data.ownerEmail == '' || resource.data.ownerEmail in request.resource.data.members)
+        && request.resource.data.members.size() <= 20);
+      // Eliminar: quien lo creó (o un creador).
+      allow delete: if modoPruebas() || (signed() && (resource.data.owner == request.auth.uid || creador()));
+
+      // Todos los datos del hogar: compra, despensa, tareas, objetos, recetas, gastos, ajustes…
+      match /{col}/{doc} {
+        allow read, write: if modoPruebas() || miembro(hid);
+      }
+    }
+
+    // ===== DATOS ANTIGUOS (de antes de los hogares) =====
+    // Solo un creador puede leerlos y borrarlos, para moverlos a un hogar desde la app.
+    match /{col}/{doc} {
+      allow read, delete: if col != 'hogares' && (modoPruebas() || creador());
+    }
+  }
+}

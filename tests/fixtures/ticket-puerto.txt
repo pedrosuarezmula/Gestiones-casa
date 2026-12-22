@@ -1,0 +1,20 @@
+SUPERMERCADOS EL PUERTO, S.L.
+NIF B12345678
+C/ DEL MAR 12 - 46001 VALENCIA
+11/12/2026 19:32 OP: 123456
+FACTURA SIMPLIFICADA: 0001-011-123456
+Descripcion          P.Unit Importe
+1 LECHE ENTERA                  0,89
+6 HUEVOS L                      1,65
+2 PAN BARRA           0,45      0,90
+1 TOMATE FRITO                  0,75
+1 PLATANO
+
+0,850 kg   1,99 EUR/kg        1,69
+1 DETERGENTE LIQUIDO            5,50
+1 YOGUR NATURAL X6              1,20
+TOTAL (EUR)                    12,58
+TARJETA BANCARIA               12,58
+IVA BASE IMPONIBLE CUOTA
+4%         3,70        0,15
+21%        4,55        0,95

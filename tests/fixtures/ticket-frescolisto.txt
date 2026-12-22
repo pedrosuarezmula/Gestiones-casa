@@ -1,0 +1,19 @@
+FRESCOLISTO Supermercados
+Avda. de la Paz 5, Sevilla
+NIF B87654321
+
+EUR
+
+Pan de molde integral   1,29 B
+Queso rallado           1,85 B
+Pechuga de pollo        4,99 B
+Manzana Golden          2,10 B
+
+1,050 kg x 2,00 EUR/kg
+
+Agua mineral 6x1,5L     1,74 C
+Descuento cupon        -0,50
+Patatas fritas          0,99 C
+TOTAL                  12,46
+Tarjeta                12,46
+05.12.2026 18:44   Caja 3
